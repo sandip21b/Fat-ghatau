@@ -1,0 +1,20 @@
+{
+  "name": "trimtrack",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Weight-loss tracking web app (NestJS + Next.js + Prisma/Postgres)",
+  "packageManager": "pnpm@9.0.0",
+  "scripts": {
+    "build:shared": "pnpm --filter @trimtrack/shared build",
+    "dev": "node scripts/dev.mjs",
+    "dev:bare": "pnpm build:shared && pnpm -r --parallel dev",
+    "build": "pnpm build:shared && pnpm --filter @trimtrack/api build && pnpm --filter @trimtrack/web build",
+    "lint": "pnpm -r lint",
+    "db:migrate": "pnpm --filter @trimtrack/api prisma migrate dev",
+    "db:seed": "pnpm --filter @trimtrack/api prisma db seed",
+    "db:studio": "pnpm --filter @trimtrack/api prisma studio"
+  },
+  "devDependencies": {
+    "typescript": "5.4.5"
+  }
+}

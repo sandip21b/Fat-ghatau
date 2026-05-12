@@ -1,0 +1,63 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "TrimTrack: First-time setup (install + env + DB)",
+      "type": "shell",
+      "command": "powershell",
+      "args": ["-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/setup.ps1"],
+      "problemMatcher": [],
+      "presentation": { "panel": "dedicated", "reveal": "always" }
+    },
+    {
+      "label": "TrimTrack: Start dev (API + Web)",
+      "type": "shell",
+      "command": "pnpm",
+      "args": ["dev"],
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": { "panel": "dedicated", "reveal": "always" },
+      "group": { "kind": "build", "isDefault": true }
+    },
+    {
+      "label": "TrimTrack: Build all",
+      "type": "shell",
+      "command": "pnpm",
+      "args": ["build"],
+      "problemMatcher": ["$tsc"],
+      "presentation": { "panel": "dedicated" }
+    },
+    {
+      "label": "TrimTrack: Run migrations",
+      "type": "shell",
+      "command": "pnpm",
+      "args": ["--filter", "@trimtrack/api", "prisma", "migrate", "dev"],
+      "problemMatcher": [],
+      "presentation": { "panel": "dedicated" }
+    },
+    {
+      "label": "TrimTrack: Seed diet plans",
+      "type": "shell",
+      "command": "pnpm",
+      "args": ["--filter", "@trimtrack/api", "prisma", "db", "seed"],
+      "problemMatcher": [],
+      "presentation": { "panel": "dedicated" }
+    },
+    {
+      "label": "TrimTrack: Open Prisma Studio (browse DB)",
+      "type": "shell",
+      "command": "pnpm",
+      "args": ["--filter", "@trimtrack/api", "prisma", "studio"],
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": { "panel": "dedicated" }
+    },
+    {
+      "label": "TrimTrack: Typecheck both apps",
+      "type": "shell",
+      "command": "pnpm",
+      "args": ["-r", "exec", "tsc", "--noEmit"],
+      "problemMatcher": ["$tsc"]
+    }
+  ]
+}
